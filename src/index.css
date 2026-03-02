@@ -1,0 +1,222 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme with graphene slate and deep hues */
+    --background: 210 20% 98%;
+    --foreground: 210 40% 8%;
+
+    --card: 210 20% 96%;
+    --card-foreground: 210 40% 8%;
+
+    --popover: 210 20% 96%;
+    --popover-foreground: 210 40% 8%;
+
+    --primary: 210 100% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 10% 90%;
+    --secondary-foreground: 210 40% 8%;
+
+    --muted: 210 10% 95%;
+    --muted-foreground: 210 15% 50%;
+
+    --accent: 195 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 15% 88%;
+    --input: 210 15% 88%;
+    --ring: 210 100% 40%;
+
+    --radius: 0.75rem;
+
+    /* Graphene solid colors - no gradients */
+    --bg-start: 210 20% 98%;
+    --bg-mid: 210 20% 98%;
+    --bg-end: 210 20% 98%;
+
+    /* Subtle glass effects */
+    --glass-primary: 210 100% 40% / 0.05;
+    --glass-secondary: 195 100% 50% / 0.05;
+    --glass-border: 210 20% 80% / 0.15;
+
+    /* Sidebar */
+    --sidebar-background: 210 20% 96%;
+    --sidebar-foreground: 210 40% 8%;
+    --sidebar-primary: 210 100% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 10% 95%;
+    --sidebar-accent-foreground: 210 40% 8%;
+    --sidebar-border: 210 15% 88%;
+    --sidebar-ring: 210 100% 40%;
+  }
+
+  .dark {
+    /* Dark graphene slate Web3 theme */
+    --background: 210 50% 3%;
+    --foreground: 210 20% 98%;
+
+    --card: 210 40% 6%;
+    --card-foreground: 210 20% 98%;
+
+    --popover: 210 40% 6%;
+    --popover-foreground: 210 20% 98%;
+
+    --primary: 195 100% 50%;
+    --primary-foreground: 210 50% 3%;
+
+    --secondary: 210 30% 12%;
+    --secondary-foreground: 210 20% 98%;
+
+    --muted: 210 30% 8%;
+    --muted-foreground: 210 15% 70%;
+
+    --accent: 210 100% 40%;
+    --accent-foreground: 210 50% 3%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 210 20% 98%;
+
+    --border: 210 30% 18%;
+    --input: 210 30% 12%;
+    --ring: 195 100% 50%;
+
+    /* Dark solid colors - no gradients */
+    --bg-start: 210 50% 3%;
+    --bg-mid: 210 50% 3%;
+    --bg-end: 210 50% 3%;
+
+    /* Minimal glass effects for dark mode */
+    --glass-primary: 195 100% 50% / 0.08;
+    --glass-secondary: 210 100% 40% / 0.08;
+    --glass-border: 210 30% 50% / 0.2;
+
+    /* Sidebar */
+    --sidebar-background: 210 40% 6%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 195 100% 50%;
+    --sidebar-primary-foreground: 210 50% 3%;
+    --sidebar-accent: 210 30% 8%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 210 30% 18%;
+    --sidebar-ring: 195 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground min-h-screen;
+    /* Solid background - no gradients for clean Web3 look */
+  }
+}
+
+@layer components {
+  /* Enhanced Glass morphism utilities */
+  .glass {
+    @apply backdrop-blur-xl border border-border/50;
+    background: hsl(var(--glass-primary));
+    box-shadow: 
+      0 8px 32px 0 hsl(var(--primary) / 0.1),
+      inset 0 1px 0 hsl(var(--foreground) / 0.1);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl border border-border/50 rounded-2xl;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--glass-primary)),
+      hsl(var(--glass-secondary))
+    );
+    box-shadow: 
+      0 16px 64px 0 hsl(var(--primary) / 0.15),
+      inset 0 1px 0 hsl(var(--foreground) / 0.1);
+  }
+
+  .glass-button {
+    @apply backdrop-blur-xl border border-border/50 rounded-xl transition-all duration-300;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--glass-primary)),
+      hsl(var(--glass-secondary))
+    );
+  }
+
+  .glass-button:hover {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.2),
+      hsl(var(--accent) / 0.2)
+    );
+    box-shadow: 
+      0 12px 48px 0 hsl(var(--primary) / 0.3),
+      inset 0 1px 0 hsl(var(--foreground) / 0.2);
+    transform: translateY(-2px);
+  }
+
+  .glass-input {
+    @apply backdrop-blur-xl border border-border/50 rounded-xl focus:border-ring focus:ring-1 focus:ring-ring;
+    background: hsl(var(--glass-primary));
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+  }
+
+  .gradient-bg {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--primary) / 0.1) 0%,
+      hsl(var(--accent) / 0.1) 50%,
+      hsl(var(--primary) / 0.05) 100%
+    );
+  }
+
+  .neo-glow {
+    box-shadow: 
+      0 0 20px hsl(var(--primary) / 0.4),
+      0 0 40px hsl(var(--accent) / 0.2),
+      inset 0 1px 0 hsl(var(--foreground) / 0.1);
+  }
+
+  .futuristic-card {
+    @apply glass-card relative overflow-hidden;
+  }
+
+  .futuristic-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, hsl(var(--primary) / 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, hsl(var(--accent) / 0.15) 0%, transparent 50%);
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px hsl(var(--primary) / 0.5), 0 0 20px hsl(var(--primary) / 0.3);
+  }
+
+  .border-glow {
+    box-shadow: 0 0 10px hsl(var(--primary) / 0.3), inset 0 0 10px hsl(var(--primary) / 0.1);
+  }
+
+  .hover-glow {
+    transition: all 0.3s ease;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.4), inset 0 0 15px hsl(var(--primary) / 0.1);
+    transform: translateY(-2px);
+  }
+}
