@@ -3,9 +3,9 @@ export const CONTRACT_CONFIG = {
   // Fee recipient wallet address
   FEE_RECIPIENT: "0xE164828e15f29603d98A9994F559e0d41E6317eD",
   
-  // Contract addresses (will be updated after deployment)
-  ASSET_FACTORY: "",
-  ASSET_MARKETPLACE: "",
+  // Contract addresses (Polygon mainnet deployment)
+  ASSET_FACTORY: "0xA746C5D1fdE7483b5f95F6DAD07CeFCAB4BD3155",
+  ASSET_MARKETPLACE: "0x64a5bb804c3d10DAbe81097F5D8fc6b0A752A9D3",
   
   // Fee configuration
   MINTING_FEE_PERCENTAGE: 1000, // 10% in basis points
